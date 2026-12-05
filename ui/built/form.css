@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Libre+Franklin:wght@400;600&display=swap');
+:root {
+  --font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --font-weight-bold: 600; --font-size-label: 15px; --font-size-input: 17px; --font-size-paragraph: 16px; --font-size-header: 32px;
+  --color-background: #F2F0ED; --color-card-bg: #ffffff; --color-card-border: #1F1A17; --color-card-shadow: transparent;
+  --color-header: #1F1A17; --color-header-subtext: #655C55; --color-label: #1F1A17;
+  --color-input-bg: #ffffff; --color-input-border: #1F1A17; --color-input-text: #1F1A17; --color-focus-border: #EC6F00;
+  --color-submit-btn-bg: #EC6F00; --color-submit-btn-text: #1F1A17; --color-required: #EC6F00;
+  --color-link: #1D4FBF; --color-html-link: #1D4FBF; --color-html-text: #1F1A17; --color-error: #B3261E;
+  --border-radius-card: 6px; --border-radius-input: 4px; --padding-card: 30px; --container-width: 580px; --submit-btn-height: 54px;
+  --mm-bar: #ffffff; --mm-shadow: #1f1a1722;
+}
+/* Dark theme: follows the computer's setting (a form cannot have its own button). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-background: #14110E; --color-card-bg: #241F1A; --color-card-border: #F3EEE8;
+    --color-header: #F3EEE8; --color-header-subtext: #B5AAA0; --color-label: #F3EEE8;
+    --color-input-bg: #241F1A; --color-input-border: #F3EEE8; --color-input-text: #F3EEE8; --color-focus-border: #FF8A1F;
+    --color-submit-btn-bg: #FF8A1F; --color-required: #FF8A1F; --color-link: #9DBBFF; --color-html-link: #9DBBFF;
+    --color-html-text: #F3EEE8; --color-error: #FF9C94; --color-clear-button-bg: #B5AAA0;
+    --mm-bar: #241F1A; --mm-shadow: #0009;
+  }
+}
+body { background: var(--color-background); }
+body { position: relative; }
+body::before { content: ""; display: block; height: 96px; background: var(--mm-bar); border-bottom: 3px solid #EC6F00; }
+body::after { content: ""; position: absolute; top: 12px; left: 24px; width: 72px; height: 72px; border-radius: 50%; background: #EC6F00 url("https://matmissionen.se/wp-content/themes/matmissionen_theme/dist/images/favicons/android-icon-192x192.png") center / cover no-repeat; }
+#n8n-form.card { border: 1.5px solid var(--color-card-border) !important; box-shadow: 5px 5px 0 var(--mm-shadow) !important; }
+.form-header { text-align: left !important; }
+.form-header h1 { font-family: "Source Serif 4", "Times New Roman", Times, Georgia, serif !important; font-weight: 600 !important; line-height: 1.15; letter-spacing: -.01em; color: var(--color-header); text-align: left; }
+.form-header p { color: var(--color-header-subtext); text-align: left; line-height: 1.45; margin: 0 0 8px; }
+.form-header p[lang="en"] { padding-top: 8px; border-top: 1.5px dashed var(--color-header-subtext); }
+.form-label { font-weight: 600; }
+.form-input, .select-input select { border-width: 1.5px !important; font-weight: 600; }
+.form-input::placeholder { font-weight: 400; }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2.5px var(--color-focus-border) !important; outline: none; }
+#submit-btn { border-radius: 999px !important; border: 1.5px solid var(--color-card-border) !important; box-shadow: 3px 3px 0 var(--color-card-border); font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif !important; font-size: 17px !important; font-weight: 600 !important; }
+#submit-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-card-border); }
+#submit-btn:focus-visible { outline: 2.5px solid var(--color-card-border); outline-offset: 3px; }
