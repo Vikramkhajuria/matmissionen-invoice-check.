@@ -348,7 +348,7 @@ else if(D.kind==='pdf'&&D.b64){
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   var raw=atob(D.b64),bytes=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
   var r=Math.max(window.devicePixelRatio||1,1.5)*1.5;
-  pdfjsLib.getDocument({data:bytes}).promise.then(function(pdf){
+  pdfjsLib.getDocument({data:bytes,isEvalSupported:false}).promise.then(function(pdf){
     var p=1;function next(){if(p>pdf.numPages)return;pdf.getPage(p).then(function(page){var v1=page.getViewport({scale:1}),v=page.getViewport({scale:r});var cv=document.createElement('canvas');cv.width=v.width;cv.height=v.height;stage.appendChild(cv);items.push({el:cv,w:v1.width,h:v1.height});if(p===1)fitPage();else apply();return page.render({canvasContext:cv.getContext('2d'),viewport:v}).promise;}).then(function(){p++;next();});}
     next();}).catch(fail);}
 } else {pre=document.createElement('pre');pre.textContent=D.text||L[LANG].notext;stage.appendChild(pre);apply();}
