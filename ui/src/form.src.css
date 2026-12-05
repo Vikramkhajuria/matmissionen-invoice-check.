@@ -2,39 +2,119 @@
 :root {
   --font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
   --font-weight-bold: 600; --font-size-label: 15px; --font-size-input: 17px; --font-size-paragraph: 16px; --font-size-header: 32px;
-  --color-background: #F2F0ED; --color-card-bg: #ffffff; --color-card-border: #1F1A17; --color-card-shadow: transparent;
+  --color-card-shadow: transparent; --color-submit-btn-text: #1F1A17;
+  --border-radius-card: 6px; --border-radius-input: 4px; --padding-card: 30px; --container-width: 580px; --submit-btn-height: 54px;
+  --color-background: #F2F0ED; --color-card-bg: #ffffff; --color-card-border: #1F1A17;
   --color-header: #1F1A17; --color-header-subtext: #655C55; --color-label: #1F1A17;
   --color-input-bg: #ffffff; --color-input-border: #1F1A17; --color-input-text: #1F1A17; --color-focus-border: #EC6F00;
-  --color-submit-btn-bg: #EC6F00; --color-submit-btn-text: #1F1A17; --color-required: #EC6F00;
-  --color-link: #1D4FBF; --color-html-link: #1D4FBF; --color-html-text: #1F1A17; --color-error: #B3261E;
-  --border-radius-card: 6px; --border-radius-input: 4px; --padding-card: 30px; --container-width: 580px; --submit-btn-height: 54px;
-  --mm-bar: #ffffff; --mm-shadow: #1f1a1722;
+  --color-submit-btn-bg: #EC6F00; --color-required: #EC6F00; --color-link: #1D4FBF; --color-html-link: #1D4FBF;
+  --color-html-text: #1F1A17; --color-error: #B3261E; --color-clear-button-bg: #655C55;
+  --mm-bar: #ffffff; --mm-shadow: #1f1a1722; --mm-drop: #FFF7CF; color-scheme: light;
 }
-/* Dark theme: follows the computer's setting (a form cannot have its own button). */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --color-background: #14110E; --color-card-bg: #241F1A; --color-card-border: #F3EEE8;
-    --color-header: #F3EEE8; --color-header-subtext: #B5AAA0; --color-label: #F3EEE8;
-    --color-input-bg: #241F1A; --color-input-border: #F3EEE8; --color-input-text: #F3EEE8; --color-focus-border: #FF8A1F;
-    --color-submit-btn-bg: #FF8A1F; --color-required: #FF8A1F; --color-link: #9DBBFF; --color-html-link: #9DBBFF;
-    --color-html-text: #F3EEE8; --color-error: #FF9C94; --color-clear-button-bg: #B5AAA0;
-    --mm-bar: #241F1A; --mm-shadow: #0009;
-  }
+/* A form cannot run scripts, so language and theme are kept in the address: each button is a link to
+   #something, and the rules below look at which element the address points at (:target).
+   No # = Swedish, theme from the computer. #n8n-form = English. #submit-btn / #submitted-form = dark (sv / en).
+   #submitted-header / #submitted-content = light (sv / en). */
+@media (prefers-color-scheme: dark) { :root {
+  --color-background: #14110E; --color-card-bg: #241F1A; --color-card-border: #F3EEE8;
+  --color-header: #F3EEE8; --color-header-subtext: #B5AAA0; --color-label: #F3EEE8;
+  --color-input-bg: #241F1A; --color-input-border: #F3EEE8; --color-input-text: #F3EEE8; --color-focus-border: #FF8A1F;
+  --color-submit-btn-bg: #FF8A1F; --color-required: #FF8A1F; --color-link: #9DBBFF; --color-html-link: #9DBBFF;
+  --color-html-text: #F3EEE8; --color-error: #FF9C94; --color-clear-button-bg: #B5AAA0;
+  --mm-bar: #241F1A; --mm-shadow: #0009; --mm-drop: #3B3313; color-scheme: dark;
+} }
+:root:has(:is(#submit-btn, #submitted-form):target) {
+  --color-background: #14110E; --color-card-bg: #241F1A; --color-card-border: #F3EEE8;
+  --color-header: #F3EEE8; --color-header-subtext: #B5AAA0; --color-label: #F3EEE8;
+  --color-input-bg: #241F1A; --color-input-border: #F3EEE8; --color-input-text: #F3EEE8; --color-focus-border: #FF8A1F;
+  --color-submit-btn-bg: #FF8A1F; --color-required: #FF8A1F; --color-link: #9DBBFF; --color-html-link: #9DBBFF;
+  --color-html-text: #F3EEE8; --color-error: #FF9C94; --color-clear-button-bg: #B5AAA0;
+  --mm-bar: #241F1A; --mm-shadow: #0009; --mm-drop: #3B3313; color-scheme: dark;
 }
-body { background: var(--color-background); }
-body { position: relative; }
+:root:has(:is(#submitted-header, #submitted-content):target) {
+  --color-background: #F2F0ED; --color-card-bg: #ffffff; --color-card-border: #1F1A17;
+  --color-header: #1F1A17; --color-header-subtext: #655C55; --color-label: #1F1A17;
+  --color-input-bg: #ffffff; --color-input-border: #1F1A17; --color-input-text: #1F1A17; --color-focus-border: #EC6F00;
+  --color-submit-btn-bg: #EC6F00; --color-required: #EC6F00; --color-link: #1D4FBF; --color-html-link: #1D4FBF;
+  --color-html-text: #1F1A17; --color-error: #B3261E; --color-clear-button-bg: #655C55;
+  --mm-bar: #ffffff; --mm-shadow: #1f1a1722; --mm-drop: #FFF7CF; color-scheme: light;
+}
+:target { scroll-margin-top: 5000px; }
+body { background: var(--color-background); position: relative; }
 body::before { content: ""; display: block; height: 96px; background: var(--mm-bar); border-bottom: 3px solid #EC6F00; }
 body::after { content: ""; position: absolute; top: 12px; left: 24px; width: 72px; height: 72px; border-radius: 50%; background: #EC6F00 url("__LOGO_DATA_URI__") center / cover no-repeat; }
 #n8n-form.card { border: 1.5px solid var(--color-card-border) !important; box-shadow: 5px 5px 0 var(--mm-shadow) !important; }
 .form-header { text-align: left !important; }
-.form-header h1 { font-family: "Source Serif 4", "Times New Roman", Times, Georgia, serif !important; font-weight: 600 !important; line-height: 1.15; letter-spacing: -.01em; color: var(--color-header); text-align: left; }
-.form-header p { color: var(--color-header-subtext); text-align: left; line-height: 1.45; margin: 0 0 8px; }
-.form-header p[lang="en"] { padding-top: 8px; border-top: 1.5px dashed var(--color-header-subtext); }
+.form-header h1 { font-family: "Source Serif 4", "Times New Roman", Times, Georgia, serif !important; font-weight: 600 !important; line-height: 1.15; letter-spacing: -.01em; color: var(--color-header); text-align: left; margin-bottom: 6px; }
+.form-header p { color: var(--color-header-subtext); text-align: left; line-height: 1.45; margin: 0; white-space: normal !important; }
+.form-header p b, .form-header p i { font-weight: 400; font-style: normal; }
+.form-header p i, body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) .form-header p b { display: none; }
+body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) .form-header p i { display: inline; }
+
+/* Language switch: three Swedish links and three English ones (one per theme), only the pair for the current theme shows. */
+.form-header p a { position: absolute; top: 29px; display: none; align-items: center; height: 38px; border: 1.5px solid var(--color-card-border); color: var(--color-header); font: 600 14px/1 var(--font-family); text-decoration: none; }
+.form-header p > a { padding: 0 14px 0 40px; width: 110px; background: var(--color-card-bg) 13px center / 22px 14px no-repeat; }
+.form-header p > a:is([href="#"], [href="#submit-btn"], [href="#submitted-header"]) { right: 134px; border-radius: 999px 0 0 999px; border-right: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Crect width='16' height='10' fill='%23006AA7'/%3E%3Crect x='5' width='2' height='10' fill='%23FECC00'/%3E%3Crect y='4' width='16' height='2' fill='%23FECC00'/%3E%3C/svg%3E"); background-color: var(--color-header); color: var(--color-card-bg); }
+.form-header p > a:is([href="#n8n-form"], [href="#submitted-form"], [href="#submitted-content"]) { right: 24px; border-radius: 0 999px 999px 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0 60,30M60,0 0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0 60,30M60,0 0,30' stroke='%23C8102E' stroke-width='2'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E"); }
+body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) .form-header p > a:is([href="#"], [href="#submit-btn"], [href="#submitted-header"]) { background-color: var(--color-card-bg); color: var(--color-header); }
+body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) .form-header p > a:is([href="#n8n-form"], [href="#submitted-form"], [href="#submitted-content"]) { background-color: var(--color-header); color: var(--color-card-bg); }
+body:not(:has(:is(#submit-btn, #submitted-form):target, :is(#submitted-header, #submitted-content):target)) .form-header p > a:is([href="#"], [href="#n8n-form"]),
+body:has(:is(#submit-btn, #submitted-form):target) .form-header p > a:is([href="#submit-btn"], [href="#submitted-form"]),
+body:has(:is(#submitted-header, #submitted-content):target) .form-header p > a:is([href="#submitted-header"], [href="#submitted-content"]) { display: flex; }
+
+/* Theme button: a moon when the page is light, a sun when it is dark. It keeps the language. */
+.form-header p em a { right: 254px; width: 38px; padding: 0; border-radius: 50%; font-size: 0; background: var(--color-card-bg) center / 20px 20px no-repeat; }
+.form-header p em a:is([href="#submit-btn"], [href="#submitted-form"]) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z' fill='none' stroke='%231F1A17' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.form-header p em a:is([href="#submitted-header"], [href="#submitted-content"]) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4.2' fill='none' stroke='%23F3EEE8' stroke-width='2'/%3E%3Cpath d='M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1' stroke='%23F3EEE8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+body:not(:has(:is(#submit-btn, #submitted-form):target, :is(#submitted-header, #submitted-content):target)):not(body:has(:is(#n8n-form, #submitted-form, #submitted-content):target)) .form-header p em a[href="#submit-btn"], body:not(:has(:is(#submit-btn, #submitted-form):target, :is(#submitted-header, #submitted-content):target)):has(:is(#n8n-form, #submitted-form, #submitted-content):target) .form-header p em a[href="#submitted-form"] { display: flex; }
+@media (prefers-color-scheme: dark) {
+  body:not(:has(:is(#submit-btn, #submitted-form):target, :is(#submitted-header, #submitted-content):target)):not(body:has(:is(#n8n-form, #submitted-form, #submitted-content):target)) .form-header p em a[href="#submit-btn"], body:not(:has(:is(#submit-btn, #submitted-form):target, :is(#submitted-header, #submitted-content):target)):has(:is(#n8n-form, #submitted-form, #submitted-content):target) .form-header p em a[href="#submitted-form"] { display: none; }
+  body:not(:has(:is(#submit-btn, #submitted-form):target, :is(#submitted-header, #submitted-content):target)):not(body:has(:is(#n8n-form, #submitted-form, #submitted-content):target)) .form-header p em a[href="#submitted-header"], body:not(:has(:is(#submit-btn, #submitted-form):target, :is(#submitted-header, #submitted-content):target)):has(:is(#n8n-form, #submitted-form, #submitted-content):target) .form-header p em a[href="#submitted-content"] { display: flex; }
+}
+body:has(#submit-btn:target) .form-header p em a[href="#submitted-header"], body:has(#submitted-form:target) .form-header p em a[href="#submitted-content"],
+body:has(#submitted-header:target) .form-header p em a[href="#submit-btn"], body:has(#submitted-content:target) .form-header p em a[href="#submitted-form"] { display: flex; }
+.form-header p a:focus-visible { outline: 2.5px solid var(--color-focus-border); outline-offset: 2px; }
+
+/* The texts typed in the n8n node are hidden and written here instead, once per language. */
+.form-header h1 { font-size: 0 !important; }
+.form-header h1::before { content: "Lägg till en faktura"; font-size: var(--font-size-header); }
+body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) .form-header h1::before { content: "Add an invoice"; }
+.inputs-wrapper .form-group:nth-of-type(1) .form-label { font-size: 0 !important; }
+.inputs-wrapper .form-group:nth-of-type(1) .form-label::before { content: "Ditt namn"; font-size: var(--font-size-label); }
+body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) .inputs-wrapper .form-group:nth-of-type(1) .form-label::before { content: "Your name"; }
+.inputs-wrapper .form-group:nth-of-type(2) .form-label { font-size: 0 !important; }
+.inputs-wrapper .form-group:nth-of-type(2) .form-label::before { content: "Typ av dokument"; font-size: var(--font-size-label); }
+body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) .inputs-wrapper .form-group:nth-of-type(2) .form-label::before { content: "Type of document"; }
+.inputs-wrapper .form-group:nth-of-type(3) .form-label { font-size: 0 !important; }
+.inputs-wrapper .form-group:nth-of-type(3) .form-label::before { content: "Faktura"; font-size: var(--font-size-label); }
+body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) .inputs-wrapper .form-group:nth-of-type(3) .form-label::before { content: "Invoice"; }
+.inputs-wrapper .form-group p[class^="error-"] { font-size: 0 !important; }
+.inputs-wrapper .form-group p[class^="error-"]::before { content: "Fyll i det här fältet"; font-size: 14px; }
+body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) .inputs-wrapper .form-group p[class^="error-"]::before { content: "Please fill this in"; }
+#submit-btn { font-size: 0 !important; }
+#submit-btn::before { content: "Läs och kontrollera"; font-size: 17px; }
+body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) #submit-btn::before { content: "Read and check"; }
+.file-input-wrapper::after { content: "PDF, foto, Excel eller CSV. Bara påhittade eller anonymiserade dokument."; font-size: 14px; }
+body:has(:is(#n8n-form, #submitted-form, #submitted-content):target) .file-input-wrapper::after { content: "PDF, photo, Excel or CSV. Dummy or anonymised documents only."; }
+label.form-required::after { font-size: var(--font-size-label); }
 .form-label { font-weight: 600; }
 .form-input, .select-input select { border-width: 1.5px !important; font-weight: 600; }
-.form-input::placeholder { font-weight: 400; }
 input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2.5px var(--color-focus-border) !important; outline: none; }
-#submit-btn { border-radius: 999px !important; border: 1.5px solid var(--color-card-border) !important; box-shadow: 3px 3px 0 var(--color-card-border); font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif !important; font-size: 17px !important; font-weight: 600 !important; }
+
+/* The file box is the main thing on the page: a dashed drop area with a hint under it. */
+input[type="file"].form-input { height: auto !important; padding: 20px 14px !important; border-style: dashed !important; background: var(--mm-drop); cursor: pointer; font-weight: 400; }
+input[type="file"]::file-selector-button { font: 600 15px/1 var(--font-family); padding: 9px 15px; margin-right: 12px; border: 1.5px solid var(--color-card-border); border-radius: 999px; background: var(--color-card-bg); color: var(--color-input-text); cursor: pointer; }
+.file-input-wrapper::after { display: block; text-align: left; margin: -12px 0 8px; color: var(--color-header-subtext); line-height: 1.35; }
+.file-input-wrapper .clear-button { top: 62px; }
+
+#submit-btn { border-radius: 999px !important; border: 1.5px solid var(--color-card-border) !important; box-shadow: 3px 3px 0 var(--color-card-border); font-family: var(--font-family) !important; font-weight: 600 !important; }
 #submit-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-card-border); }
 #submit-btn:focus-visible { outline: 2.5px solid var(--color-card-border); outline-offset: 3px; }
+@media (max-width: 600px) {
+  #n8n-form.card { border: 0 !important; box-shadow: none !important; }
+  body::after { left: 14px; top: 20px; width: 56px; height: 56px; }
+  .form-header p > a { width: 102px; padding-left: 36px; background-position: 10px center; }
+  .form-header p > a:is([href="#"], [href="#submit-btn"], [href="#submitted-header"]) { right: 116px; }
+  .form-header p > a:is([href="#n8n-form"], [href="#submitted-form"], [href="#submitted-content"]) { right: 14px; }
+  .form-header p em a { right: 228px; }
+}

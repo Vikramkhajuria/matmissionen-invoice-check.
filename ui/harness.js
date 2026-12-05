@@ -31,21 +31,22 @@ for (const f of ['show-saved-page.html', 'show-save-error.html']) {
 }
 // The upload form: Swedish and English labels; fieldName keeps the old English keys the workflow reads.
 const formParams = JSON.parse(read('current/upload-document.params.json'));
-formParams.formTitle = 'Lägg till en faktura / Add an invoice';
-formParams.formDescription = '<p lang="sv">Ladda upp en faktura (PDF, foto, Excel, CSV eller text) eller klistra in texten. Vi läser den och kontrollerar varje siffra. Ser något fel ut får du rätta det innan något sparas i arket. Det tar ungefär en minut.</p><p lang="en">Upload an invoice (PDF, photo, Excel, CSV or text) or paste its text. We read it and check every number. If something looks wrong, you can fix it before anything is saved to the sheet. It takes about a minute.</p><p>Använd bara påhittade eller anonymiserade dokument. / Use dummy or anonymised documents only.</p>';
+// The texts people see are written in form.src.css (one per language); these are the plain fallbacks.
+formParams.formTitle = 'Lägg till en faktura';
+formParams.formDescription = '<a href="#">Svenska</a><a href="#n8n-form">English</a><a href="#submit-btn">Svenska</a><a href="#submitted-form">English</a><a href="#submitted-header">Svenska</a><a href="#submitted-content">English</a><em><a href="#submit-btn">Mörkt tema</a><a href="#submitted-form">Dark theme</a><a href="#submitted-header">Ljust tema</a><a href="#submitted-content">Light theme</a></em><b>Vi läser fakturan och kontrollerar siffrorna. Du godkänner innan något sparas.</b><i>We read the invoice and check the numbers. You approve before anything is saved.</i>';
 const F = formParams.formFields.values;
-Object.assign(F[0], { fieldLabel: 'Ditt namn / Your name', fieldName: 'Your name', placeholder: 'Vem lägger till dokumentet? / Who is adding this?' });
-Object.assign(F[1], { fieldLabel: 'Dokumenttyp / Document type', fieldName: 'Document type' });
-Object.assign(F[2], { fieldLabel: 'Faktura som fil / Invoice file', fieldName: 'Invoice' });
-Object.assign(F[3], { fieldLabel: 'Eller klistra in texten / Or paste the text', fieldName: 'Pasted text', placeholder: 'Klistra in fakturatexten här / Paste the invoice text here' });
-formParams.options.buttonLabel = 'Läs och kontrollera / Read and check';
+Object.assign(F[0], { fieldLabel: 'Ditt namn', fieldName: 'Your name', placeholder: '' });
+Object.assign(F[1], { fieldLabel: 'Typ av dokument', fieldName: 'Document type' });
+Object.assign(F[2], { fieldLabel: 'Faktura', fieldName: 'Invoice', requiredField: true });
+F.length = 3; // no paste box: the invoice comes as a file
+formParams.options.buttonLabel = 'Läs och kontrollera';
 formParams.options.customCss = read('out/form.css');
 fs.writeFileSync(path.join(here, 'out', 'upload-document.params.json'), JSON.stringify(formParams, null, 2));
 
 async function runNode(code, { input, nodes, self }) {
   const $input = { first: () => input[0], all: () => input };
   const $ = (name) => { if (!nodes[name]) throw new Error('no node ' + name); return { first: () => nodes[name][0], all: () => nodes[name] }; };
-  const $execution = { resumeUrl: 'https://example.invalid/webhook-waiting/1' };
+  const $execution = { resumeUrl: 'http://127.0.0.1:8765/webhook-waiting/1' };
   return new AsyncFunction('$input', '$', '$execution', code).call(self || {}, $input, $, $execution);
 }
 
@@ -62,6 +63,11 @@ async function runNode(code, { input, nodes, self }) {
     fs.writeFileSync(path.join(here, 'out', name + '.html'), out[0].json.html);
     console.log(name, out[0].json.html.length, 'bytes');
   }
+  // Queue variant: an emailed invoice opened from the review queue.
+  const qNodes = { 'Pick next invoice': [{ json: { left: 3, queueRow: { id: 'q1', sender: 'faktura@example.test', data: JSON.stringify({ records: payload.records, cfgAll: cfgOut[0].json, det: nodes['Detect file type'][0].json }) } } }] };
+  const qOut = await runNode(read('out/build-review-page.js'), { input: [{ json: { kind: 'image', b64: img.toString('base64'), mime: 'image/png' } }], nodes: qNodes, self });
+  fs.writeFileSync(path.join(here, 'out', 'review-queue.html'), qOut[0].json.html);
+  console.log('review-queue', qOut[0].json.fromQueue);
   if (fs.existsSync(path.join(here, 'out/apply-reviewer-fixes.js'))) {
     // Use the payload the new review page really sends.
     const un = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
