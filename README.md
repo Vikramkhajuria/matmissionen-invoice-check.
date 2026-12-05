@@ -1,41 +1,41 @@
 # Matmissionen invoice check
 
-An n8n workflow built for the Hack4good Stockholm hackathon (Matmissionen challenge, team h4g-team-8).
-
-Volunteers upload a freight invoice or energy bill (PDF, photo, Excel, CSV or pasted text). AI reads it, code checks every number, and a person fixes anything flagged before it is saved to Google Sheets.
-
 **AI reads, code checks, humans decide.**
 
-## What it does
+## About
 
-1. **Upload form**: name, document type, file or pasted text.
-2. **AI reads** the document into fixed fields. It returns empty instead of guessing, and a total only counts if it is printed.
-3. **Code cleans and checks**: dates, numbers, postcodes, totals that don't add up, surcharge percentages, unusual prices and weights, odd dates and duplicates.
-4. **All fine**: saved straight to the sheet.
-5. **Something flagged**: a review page in plain words, with the document beside it. Orange boxes must be fixed and turn green when done. Nothing is saved until the person presses Save.
-6. **Google Sheet tabs**:
-   - Transport and Energy: the data
-   - Log: who uploaded and who checked each document
-   - Mistakes: every problem found
-   - Stats, Mistakes chart, Data quality and Insights: statistics that update by themselves
+Matmissionen is a social supermarket run by Stockholms Stadsmission. Its volunteers type freight invoices and energy bills into a spreadsheet by hand. This n8n workflow does the typing for them and catches mistakes on the way.
+
+A volunteer uploads an invoice. AI reads it into fixed fields, code checks every number, and a person fixes anything that looks wrong before it is saved to the sheet. Nothing is saved without a check.
+
+Built at the Hack4good Stockholm hackathon by team h4g-team-8.
+
+## How it works
+
+1. **Upload**: name, document type and the invoice file.
+2. **Read**: AI fills in the fields. It leaves a field empty instead of guessing.
+3. **Check**: code tests dates, totals, surcharges, unusual prices and weights, and duplicates.
+4. **Review**: flagged invoices open on a review page with the document beside the fields to fix.
+5. **Save**: rows go to the sheet, with a log of who uploaded and who checked, and a list of every mistake found.
+
+The pages are in Swedish and English, with a light and a dark theme.
 
 ## Setup
 
 1. In n8n, import `workflow/matmissionen-invoice-check.json`.
-2. Connect two logins (credentials): **Google Sheets** and **OpenAI**. n8n's AI credits also work.
-3. Open the **Document type config** node and replace `PASTE_YOUR_GOOGLE_SHEET_LINK_HERE` with your sheet's link.
-4. Open **Run setup once** and click *Execute workflow*. This creates all tabs, headers and statistics formulas.
-5. Publish the workflow and share the form link (`/form/matmissionen`) with volunteers.
-
-## Adding a document type
-
-1. In **Document type config**, copy the `Energy bill` block, rename it and change its fields and columns.
-2. Add the same name to the **Document type** dropdown in **Upload document**.
-3. Run **Run setup once**. It creates the new tab and its headers.
+2. Connect two logins: **Google Sheets** and **OpenAI**.
+3. In the **Document type config** node, replace `PASTE_YOUR_GOOGLE_SHEET_LINK_HERE` with your sheet's link.
+4. Run **Run setup once** to create the tabs, headers and statistics.
+5. Publish the workflow and share the form link (`/form/matmissionen`).
 
 ## Files
 
-- `workflow/`: the n8n workflow, ready to import. The sheet link is removed, and logins are not included.
-- `code/`: the JavaScript of every Code node, so it is easy to read and review.
+- `workflow/`: the n8n workflow, ready to import. No logins or sheet link included.
+- `code/`: the JavaScript of every Code node.
+- `ui/`: the Swedish/English pages. `ui/built/` holds the code to paste into the matching n8n nodes.
 
 Use dummy or anonymised documents only.
+
+## License
+
+[MIT](LICENSE)
