@@ -63,6 +63,14 @@ async function runNode(code, { input, nodes, self }) {
     fs.writeFileSync(path.join(here, 'out', name + '.html'), out[0].json.html);
     console.log(name, out[0].json.html.length, 'bytes');
   }
+  // Login page: first visit, wrong code, right code.
+  const loginCode = read('out/login-page.js');
+  const rightCode = loginCode.match(/const ACCESS_CODE = '([^']*)'/)[1];
+  for (const [name, json] of Object.entries({ login: {}, 'login-wrong': { body: { email: 'anna@example.org', code: 'fel' } }, 'login-ok': { body: { email: 'anna@example.org', code: rightCode } } })) {
+    const o = await runNode(loginCode, { input: [{ json }], nodes: {} });
+    fs.writeFileSync(path.join(here, 'out', name + '.html'), o[0].json.html);
+    console.log(name, 'ok =', o[0].json.ok);
+  }
   // Queue variant: an emailed invoice opened from the review queue.
   const qNodes = { 'Pick next invoice': [{ json: { left: 3, queueRow: { id: 'q1', sender: 'faktura@example.test', data: JSON.stringify({ records: payload.records, cfgAll: cfgOut[0].json, det: nodes['Detect file type'][0].json }) } } }] };
   const qOut = await runNode(read('out/build-review-page.js'), { input: [{ json: { kind: 'image', b64: img.toString('base64'), mime: 'image/png' } }], nodes: qNodes, self });
