@@ -10,14 +10,6 @@ Matmissionen is a social supermarket run by Stockholms Stadsmission. Its volunte
 
 Built in four hours at the Hack4good Stockholm hackathon (December 2026) by team h4g-team-8.
 
-## Pitch video
-
-[![Watch the 90-second pitch video](docs/images/pitch-poster.jpg)](docs/pitch-video.mp4)
-
-The video is in this repo: [docs/pitch-video.mp4](docs/pitch-video.mp4) (1 min 30 s).
-
-<!-- For a player that plays inside this page: edit this README on GitHub, drag the .mp4 file onto this line, and commit. -->
-
 ## Screenshots
 
 | Login page (Skip for the demo) | Upload page (Swedish or English) |
